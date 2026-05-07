@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savor | Curated Recipes by Ingredient</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Motion Background -->
+    <canvas id="motion-bg"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fa-solid fa-fire-burner glow-icon"></i>
+                <span>Savor.</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero" class="active">Platform</a></li>
+                <li><a href="#trending">Discover</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="btn btn-ghost">Log In</a>
+                <a href="#" class="btn btn-accent btn-glow">Sign Up</a>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero section-padding">
+            <div class="hero-content">
+                <div class="hero-badge reveal-up">
+                    <span class="pulse-dot"></span> Next-Gen Culinary AI
+                </div>
+                
+                <h1 class="hero-title">
+                    <span class="reveal-text-line"><span class="reveal-text-inner">Cook with what you</span></span>
+                    <span class="reveal-text-line"><span class="reveal-text-inner text-gradient">already have.</span></span>
+                </h1>
+                
+                <p class="hero-subtitle reveal-up delay-2">
+                    Enter the ingredients currently sitting in your fridge or pantry, and let our AI discover stunning, curated recipes instantly. Minimal effort, maximum flavor.
+                </p>
+                
+                <!-- Ingredient Input Area -->
+                <div class="ingredient-input-container glass floating-ui reveal-up delay-3">
+                    <div class="input-header">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        <span>Your Pantry Context</span>
+                    </div>
+                    <div class="tags-wrapper" id="tags-wrapper">
+                        <!-- Default tag example -->
+                        <div class="tag" data-value="garlic">
+                            <span>garlic</span>
+                            <i class="fa-solid fa-xmark remove-tag"></i>
+                        </div>
+                        <input type="text" id="ingredient-input" placeholder="Type ingredient & press Enter...">
+                    </div>
+                    <button class="btn btn-accent btn-glow generate-btn" id="generate-btn">
+                        Generate Recipes <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Generation Section (Hidden until used) -->
+        <section id="generated-recipes" class="recipes-section section-padding hidden">
+            <div class="section-header reveal-up">
+                <h2 class="section-title">AI Generated For You</h2>
+                <p class="section-desc">Based on your pantry ingredients.</p>
+            </div>
+            
+            <div class="recipe-grid" id="recipe-grid">
+                <!-- Recipe Cards will be generated here by JS -->
+            </div>
+            
+            <div class="state-container hidden" id="empty-state">
+                <i class="fa-regular fa-face-frown-open"></i>
+                <h3>No perfect matches found</h3>
+                <p>Try adding a few more common ingredients.</p>
+            </div>
+            <div class="state-container hidden" id="loading-state">
+                <div class="spinner"></div>
+                <h3>Synthesizing culinary data...</h3>
+            </div>
+        </section>
+
+        <!-- Showcase: Trending Recipes -->
+        <section id="trending" class="showcase-section">
+            <div class="section-header reveal-up padding-horizontal">
+                <h2 class="section-title">Trending Now</h2>
+                <p class="section-desc">The most popular dishes cooked by our community today.</p>
+            </div>
+            
+            <div class="carousel-wrapper reveal-right">
+                <!-- Card 1 -->
+                <article class="recipe-card glass">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" alt="Vibrant Buddha Bowl">
+                        <div class="card-overlay">
+                            <button class="btn btn-icon"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="difficulty-badge easy">Easy</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="meta-item"><i class="fa-regular fa-clock"></i> 25 Min</span>
+                            <span class="meta-item"><i class="fa-solid fa-fire"></i> 450 kcal</span>
+                        </div>
+                        <h3 class="card-title">Vibrant Buddha Bowl</h3>
+                        <p class="card-desc">A refreshing, nutrient-packed bowl of grains, greens, and avocado.</p>
+                        <a href="#" class="view-recipe">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="recipe-card glass">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?q=80&w=800&auto=format&fit=crop" alt="Garlic Parmesan Pasta">
+                        <div class="card-overlay">
+                            <button class="btn btn-icon"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="difficulty-badge medium">Medium</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="meta-item"><i class="fa-regular fa-clock"></i> 35 Min</span>
+                            <span class="meta-item"><i class="fa-solid fa-fire"></i> 650 kcal</span>
+                        </div>
+                        <h3 class="card-title">Truffle Garlic Pasta</h3>
+                        <p class="card-desc">Rich, creamy fettuccine infused with roasted garlic and truffle oil.</p>
+                        <a href="#" class="view-recipe">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="recipe-card glass">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=800&auto=format&fit=crop" alt="Glazed Salmon">
+                        <div class="card-overlay">
+                            <button class="btn btn-icon"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="difficulty-badge hard">Hard</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="meta-item"><i class="fa-regular fa-clock"></i> 45 Min</span>
+                            <span class="meta-item"><i class="fa-solid fa-fire"></i> 520 kcal</span>
+                        </div>
+                        <h3 class="card-title">Spicy Honey Salmon</h3>
+                        <p class="card-desc">Perfectly seared salmon with a sweet and spicy chili glaze.</p>
+                        <a href="#" class="view-recipe">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <!-- Card 4 -->
+                <article class="recipe-card glass">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=800&auto=format&fit=crop" alt="Tomato Soup">
+                        <div class="card-overlay">
+                            <button class="btn btn-icon"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="difficulty-badge easy">Easy</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="meta-item"><i class="fa-regular fa-clock"></i> 20 Min</span>
+                            <span class="meta-item"><i class="fa-solid fa-fire"></i> 280 kcal</span>
+                        </div>
+                        <h3 class="card-title">Fire-Roasted Tomato Soup</h3>
+                        <p class="card-desc">Warm, comforting, and deeply flavorful with a touch of basil.</p>
+                        <a href="#" class="view-recipe">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Showcase: Healthy Choices -->
+        <section id="healthy" class="showcase-section">
+            <div class="section-header reveal-up padding-horizontal">
+                <h2 class="section-title">Healthy Choices</h2>
+                <p class="section-desc">Fuel your body with these nutrient-dense recipes.</p>
+            </div>
+            
+            <div class="carousel-wrapper reveal-left">
+                <!-- Card 1 -->
+                <article class="recipe-card glass">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=800&auto=format&fit=crop" alt="Salad">
+                        <div class="card-overlay">
+                            <button class="btn btn-icon"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="difficulty-badge easy">Easy</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="meta-item"><i class="fa-regular fa-clock"></i> 15 Min</span>
+                            <span class="meta-item"><i class="fa-solid fa-fire"></i> 320 kcal</span>
+                        </div>
+                        <h3 class="card-title">Citrus Berry Salad</h3>
+                        <p class="card-desc">A highly refreshing mix of greens, berries, and citrus vinaigrette.</p>
+                        <a href="#" class="view-recipe">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="recipe-card glass">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=800&auto=format&fit=crop" alt="Avocado Toast">
+                        <div class="card-overlay">
+                            <button class="btn btn-icon"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="difficulty-badge easy">Easy</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="meta-item"><i class="fa-regular fa-clock"></i> 10 Min</span>
+                            <span class="meta-item"><i class="fa-solid fa-fire"></i> 350 kcal</span>
+                        </div>
+                        <h3 class="card-title">Classic Avo-Egg Toast</h3>
+                        <p class="card-desc">Sourdough topped with smashed avocado and a perfect poached egg.</p>
+                        <a href="#" class="view-recipe">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="recipe-card glass">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?q=80&w=800&auto=format&fit=crop" alt="Roasted Chicken">
+                        <div class="card-overlay">
+                            <button class="btn btn-icon"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                        <div class="difficulty-badge medium">Medium</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="meta-item"><i class="fa-regular fa-clock"></i> 60 Min</span>
+                            <span class="meta-item"><i class="fa-solid fa-fire"></i> 510 kcal</span>
+                        </div>
+                        <h3 class="card-title">Herb Roasted Chicken</h3>
+                        <p class="card-desc">Lean protein packed with flavor from rosemary and fresh lemon.</p>
+                        <a href="#" class="view-recipe">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section section-padding">
+            <div class="section-header reveal-up text-center">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-desc">Everything you need to know about the Savor platform.</p>
+            </div>
+
+            <div class="faq-container reveal-up">
+                <div class="faq-item glass">
+                    <button class="faq-question">
+                        <span>How does Savor work?</span>
+                        <i class="fa-solid fa-chevron-down icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Simply type the ingredients you currently have in your kitchen into our AI engine. We'll instantly process millions of culinary combinations to provide you with curated, actionable recipes that utilize those exact items.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass">
+                    <button class="faq-question">
+                        <span>Is login required?</span>
+                        <i class="fa-solid fa-chevron-down icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No! You can start discovering recipes immediately without an account. However, creating a free account allows you to save favorite recipes, create weekly meal plans, and track your dietary preferences.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass">
+                    <button class="faq-question">
+                        <span>How are the recipes generated?</span>
+                        <i class="fa-solid fa-chevron-down icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our platform uses a proprietary matching algorithm trained on a massive database of global recipes. It prioritizes recipes where you hold the core ingredients, and suggests smart substitutions for minor missing items.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass">
+                    <button class="faq-question">
+                        <span>Is the platform free?</span>
+                        <i class="fa-solid fa-chevron-down icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, Savor is entirely free to use for personal recipe generation. We may introduce premium features for advanced meal planning and nutritional analytics in the future.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Professional Footer -->
+    <footer class="pro-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="fa-solid fa-fire-burner glow-icon"></i>
+                    <span>Savor.</span>
+                </div>
+                <p>Empowering kitchens globally with AI-driven culinary discovery. Waste less, cook more.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-github"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#">Discover</a></li>
+                    <li><a href="#">Chefs</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Changelog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Savor Inc. All rights reserved.</p>
+            <div class="footer-badge">
+                <span class="status-dot"></span> All systems operational
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
